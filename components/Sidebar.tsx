@@ -87,7 +87,7 @@ export default function Sidebar() {
           <div className="mb-8 flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2 font-semibold">
               <GraduationCap className="h-7 w-7 shrink-0" />
-              <span className="truncate">Gwaai Valley School</span>
+              <span className="truncate">Student portal</span>
             </div>
             <button
               type="button"
