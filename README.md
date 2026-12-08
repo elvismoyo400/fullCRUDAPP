@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRUD App
 
-## Getting Started
+A Next.js student management app using Prisma and Neon Postgres.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env`.
+3. Set the Neon connection strings in `.env`:
+   - `DATABASE_URL`: pooled connection string for app queries.
+   - `DATABASE_URL_UNPOOLED`: direct connection string for Prisma migrations.
+4. Start the app with `npm run dev`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Do not commit `.env` or paste its values into public issues or logs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## GitHub and Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push the repository to GitHub. `.env` and `.neon` are ignored by Git.
+2. Import the repository into Vercel as a Next.js project.
+3. In Vercel Project Settings > Environment Variables, add `DATABASE_URL` and
+   `DATABASE_URL_UNPOOLED` for the environments you intend to deploy. Use the
+   pooled Neon URL for `DATABASE_URL` and the direct Neon URL for
+   `DATABASE_URL_UNPOOLED`. Keep both values private.
+4. Vercel's build command should be `npm run build`. The script generates the
+   Prisma client before building Next.js.
+5. Before deploying a new database schema migration, run
+   `npx prisma migrate deploy` with `DATABASE_URL_UNPOOLED` set to the target
+   database. The committed migrations are in `prisma/migrations/`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The current Neon database has its committed migration applied. Check status with
+`npx prisma migrate status`.
