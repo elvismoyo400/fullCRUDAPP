@@ -98,7 +98,7 @@ export default function StudentActions({ student }: StudentActionsProps) {
               <button
                 type="submit"
                 disabled={pending}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
               >
                 {pending ? "Saving..." : "Save"}
               </button>
@@ -108,7 +108,7 @@ export default function StudentActions({ student }: StudentActionsProps) {
                   setEditing(false);
                   setError(null);
                 }}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+                className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100"
               >
                 Cancel
               </button>
@@ -136,7 +136,7 @@ export default function StudentActions({ student }: StudentActionsProps) {
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 Edit
               </button>
@@ -144,7 +144,7 @@ export default function StudentActions({ student }: StudentActionsProps) {
                 type="button"
                 disabled={pending}
                 onClick={handleDelete}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+                className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? "Deleting..." : "Delete"}
               </button>
