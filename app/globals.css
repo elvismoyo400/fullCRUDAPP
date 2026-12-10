@@ -22,3 +22,11 @@ button,
 input {
   color: inherit;
 }
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
