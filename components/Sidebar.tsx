@@ -105,7 +105,7 @@ export default function Sidebar() {
       <aside className="hidden shrink-0 bg-slate-950 p-4 text-white md:sticky md:top-0 md:flex md:h-screen md:w-56 md:flex-col">
         <div className="mb-8 mt-2 flex flex-col items-center gap-2 text-center">
           <GraduationCap className="h-9 w-9" />
-          <span className="text-sm font-semibold">Gwaai Valley School</span>
+          <span className="text-sm font-semibold">Student Portal</span>
         </div>
         <nav className="flex flex-1 flex-col gap-1">{renderLinks()}</nav>
       </aside>

@@ -3,7 +3,7 @@ import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 
 export const metadata: Metadata = {
-  title: "Student Management System",
+  title: "Student Portal",
   description: "Add, view, update and delete students",
 };
 
